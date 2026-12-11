@@ -9,34 +9,54 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="#web-video-presentation"><img src="https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/web-video-presentation-skill.webp" alt="Web Video Presentation Skill" width="100%"></a>
-<br/><a href="#web-video-presentation"><strong>web-video-presentation</strong></a>
-<br/><sub>Web 動画 / プレゼンテーション</sub>
+<a href="#motion-showreel"><img src="./dist/imgs/covers/motion-showreel.webp" alt="Motion Showreel Skill" width="100%"></a>
+<br/><a href="#motion-showreel"><strong>motion-showreel</strong></a>
+<br/><sub>コードで描くショート動画</sub>
 </td>
 <td width="50%" valign="top">
-<a href="#web-design-engineer"><img src="https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/web-design-skill.webp" alt="Web Design Skill" width="100%"></a>
-<br/><a href="#web-design-engineer"><strong>web-design-engineer</strong></a>
-<br/><sub>デザイン / フロントエンド</sub>
+<a href="#web-video-presentation"><img src="./dist/imgs/covers/web-video-presentation.webp" alt="Web Video Presentation Skill" width="100%"></a>
+<br/><a href="#web-video-presentation"><strong>web-video-presentation</strong></a>
+<br/><sub>Web 動画 / プレゼンテーション</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="#gpt-image-2"><img src="https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/gpt-image-2-skill.webp" alt="GPT Image 2 Skill" width="100%"></a>
+<a href="#web-design-engineer"><img src="./dist/imgs/covers/web-design-engineer.webp" alt="Web Design Skill" width="100%"></a>
+<br/><a href="#web-design-engineer"><strong>web-design-engineer</strong></a>
+<br/><sub>デザイン / フロントエンド</sub>
+</td>
+<td width="50%" valign="top">
+<a href="#gpt-image-2"><img src="./dist/imgs/covers/gpt-image-2.webp" alt="GPT Image 2 Skill" width="100%"></a>
 <br/><a href="#gpt-image-2"><strong>gpt-image-2</strong></a>
 <br/><sub>画像生成 / プロンプト</sub>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
-<a href="#beautiful-article"><img src="https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/article/banner.webp" alt="Beautiful Article Skill" width="100%"></a>
+<a href="#beautiful-article"><img src="./dist/imgs/covers/beautiful-article.webp" alt="Beautiful Article Skill" width="100%"></a>
 <br/><a href="#beautiful-article"><strong>beautiful-article</strong></a>
 <br/><sub>あらゆる素材 → 美しい記事</sub>
 </td>
+<td width="50%" valign="top">
+<a href="#kb-retriever"><img src="./dist/imgs/covers/kb-retriever.webp" alt="KB Retriever Skill" width="100%"></a>
+<br/><a href="#kb-retriever"><strong>kb-retriever</strong></a>
+<br/><sub>ローカルナレッジ検索</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="#figure-studio"><img src="./dist/imgs/covers/figure-studio.webp" alt="Figure Studio Skill" width="100%"></a>
+<br/><a href="#figure-studio"><strong>figure-studio</strong></a>
+<br/><sub>図をコードで描き、三つの形で納品</sub>
+</td>
+<td width="50%" valign="top"></td>
 </tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#コントリビュート)
-[![Skills count](https://img.shields.io/badge/skills-5-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-7-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
@@ -53,9 +73,44 @@
 
 ---
 
+### [`motion-showreel`](./skills/motion-showreel)
+
+![Motion Showreel Skill](./dist/imgs/covers/motion-showreel.webp)
+
+**カテゴリ:** モーショングラフィックス / コード動画
+
+**用途:** ショーリール、製品映像、UI モーション、キネティックタイポグラフィ、ロゴ、ループ、回顧映像、ナレーション付き解説。短編は通常 5〜60 秒、章構成の動画は最長 20 分です。
+
+`motion-showreel` は MP4 と編集可能なソースを出力します。テーマ、尺、縦横、BGM・効果音それぞれの出所、ナレーション方式を確認し、brief とスタイルフレームを作成します。`render(t)` の映像と音声が同じ時間軸を共有し、ナレーションがある場合は実音声の区間に映像を合わせます。長編は章ごとのキャッシュと再構築に対応します。
+
+ハイライト:
+
+- **決定論的な `render(t)` パイプライン**: 静止画、コンタクトシート、3 方向の比較、プロキシ、本番レンダーがすべて同じページから出力されます。モーションブラー、スーパーサンプリング、フィルムグレインはレンダーフラグで指定します
+- **映像と音が 1 つのタイムラインを共有**: カット、ヒット、効果音は同じ数値を使います。音楽は依存ゼロの内蔵シンセ、ピアノのサンプルを使える Tone.js、またはユーザーの楽曲（ビートとドロップを自動検出）から選べます
+- **43 スタイルのライブラリは出発点であって選択肢リストではない**: swiss-editorial、ink-wash、risograph、synthwave、soft 3D、cinematic title、pixel game、コミック、国潮パターン、油彩タッチ、ホワイトボード解説、数学・概念モーフィング、装飾写本など。各スタイルにルック、モーション、カメラ文法、サウンドパレットが定義されていて、改造・ミックス・自作ができます
+- **デフォルトの曲ではなく音の方向性を決める**: ブリーフで音のベンチマーク、グルーヴ、和声、楽器編成、ドラマの曲線を決め、避けるべき音の「デフォルト」リストも用意しています
+- **確認は 2 回**: 要件を確認し、その後スタイルフレームを確認します。スタイル未指定なら 3 方向を提示し、確認後は自律制作します。創作の自由度は維持します
+- **ナレーションと長編**: TTS 原稿はユーザー提供が必須です。Gemini/MiniMax API または録音を使い、BGM と効果音は別々に選択して発話中は抑えます。章構成で最長 20 分に対応します
+- **技術的な受け入れと美的判断を分離**: サイズ、fps、尺、フレーム数、黒フレーム、ラウドネス、トゥルーピーク、ループのつなぎ目、決定論性はすべて PASS が必須です。レビューノートはユーザーに渡し、最終判断はユーザーが行います
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="./skills/motion-showreel/README.md#showcase"><img src="./dist/imgs/motion-showreel/afterglow.webp" alt="synthwave-neon" /></a><br /><sub><code>synthwave-neon</code><br />アルバムのタイトル</sub></td>
+<td align="center" width="25%"><a href="./skills/motion-showreel/README.md#showcase"><img src="./dist/imgs/motion-showreel/boink.webp" alt="soft-3d-toy" /></a><br /><sub><code>soft-3d-toy</code><br />連鎖反応</sub></td>
+<td align="center" width="25%"><a href="./skills/motion-showreel/README.md#showcase"><img src="./dist/imgs/motion-showreel/last-stroke.webp" alt="stick ink" /></a><br /><sub><code>stick ink</code><br />ゲームトレーラー</sub></td>
+<td align="center" width="25%"><a href="./skills/motion-showreel/README.md#showcase"><img src="./dist/imgs/motion-showreel/umbra.webp" alt="cinematic-title" /></a><br /><sub><code>cinematic-title</code><br />映画のオープニング</sub></td>
+</tr>
+</table>
+
+<sub>↑ このスキルで作った作品の 4 秒の抜粋。スキル自身の 80 秒トレーラーやスタイルギャラリーを含む全作品は <a href="./skills/motion-showreel/README.md#showcase"><b>ショーケース</b></a> で。</sub>
+
+リンク: [README](./skills/motion-showreel/README.md) · [SKILL.md](./skills/motion-showreel/SKILL.md) · <!-- DOWNLOAD:motion-showreel:start -->[Download v0.2.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/motion-showreel-v0.2.1/motion-showreel-0.2.1.zip)<!-- DOWNLOAD:motion-showreel:end -->
+
+---
+
 ### [`web-video-presentation`](./skills/web-video-presentation)
 
-![Web Video Presentation Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/web-video-presentation-skill.webp)
+![Web Video Presentation Skill](./dist/imgs/covers/web-video-presentation.webp)
 
 **カテゴリ:** Web 動画 / プレゼンテーションエンジニアリング  
 **用途:** スクリプト、記事、レッスン、製品デモ、トークを、シネマティックな動画として画面録画できるクリック駆動の 16:9 Web プレゼンテーションに変換します。
@@ -85,13 +140,13 @@
 
 <sub>↑ 23 種類のテーマを一望 — <a href="./skills/web-video-presentation/README.md#theme-gallery"><b>完全なギャラリーを開く</b></a>と、ライブ 16:9 プレビュー、デザインシグネチャ、用途タグ付きで閲覧できます。</sub>
 
-リンク: [README](./skills/web-video-presentation/README.md) · [SKILL.md](./skills/web-video-presentation/SKILL.md) · <!-- DOWNLOAD:web-video-presentation:start -->[Download v1.2.2 .zip](https://github.com/ConardLi/garden-skills/releases/download/web-video-presentation-v1.2.2/web-video-presentation-1.2.2.zip)<!-- DOWNLOAD:web-video-presentation:end -->
+リンク: [README](./skills/web-video-presentation/README.md) · [SKILL.md](./skills/web-video-presentation/SKILL.md) · <!-- DOWNLOAD:web-video-presentation:start -->[Download v1.2.3 .zip](https://github.com/ConardLi/garden-skills/releases/download/web-video-presentation-v1.2.3/web-video-presentation-1.2.3.zip)<!-- DOWNLOAD:web-video-presentation:end -->
 
 ---
 
 ### [`web-design-engineer`](./skills/web-design-engineer)
 
-![Web Design Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/web-design-skill.webp)
+![Web Design Skill](./dist/imgs/covers/web-design-engineer.webp)
 
 **カテゴリ:** デザイン / フロントエンド  
 **用途:** Web ページ、ランディングページ、ダッシュボード、インタラクティブプロトタイプ、HTML スライドデッキ、アニメーション、UI モックアップ、データビジュアライゼーション、デザインシステムの探求。
@@ -132,13 +187,13 @@
 
 <sub>↑ 25 種類の anchor 付きレシピから代表的な 12 種類を抜粋 — <a href="./skills/web-design-engineer/README.md#style-recipe-gallery"><b>完全なギャラリーを開く</b></a>と、25 種類すべての実作品（アポセカリーページ、取引ワークステーション、雑誌カバー、Y2K ポータル、ミッドセンチュリーポスター…）がシグネチャムーブと用途タグ付きで閲覧できます。</sub>
 
-リンク: [README](./skills/web-design-engineer/README.md) · [SKILL.md](./skills/web-design-engineer/SKILL.md) · [Website](./website/web-design-website) · [Demo](./demo/web-design-demo) · <!-- DOWNLOAD:web-design-engineer:start -->[Download v1.3.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/web-design-engineer-v1.3.0/web-design-engineer-1.3.0.zip)<!-- DOWNLOAD:web-design-engineer:end -->
+リンク: [README](./skills/web-design-engineer/README.md) · [SKILL.md](./skills/web-design-engineer/SKILL.md) · [Website](./website/web-design-website) · [Demo](./demo/web-design-demo) · <!-- DOWNLOAD:web-design-engineer:start -->[Download v1.3.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/web-design-engineer-v1.3.1/web-design-engineer-1.3.1.zip)<!-- DOWNLOAD:web-design-engineer:end -->
 
 ---
 
 ### [`gpt-image-2`](./skills/gpt-image-2)
 
-![GPT Image 2 Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/gpt-image-2-skill.webp)
+![GPT Image 2 Skill](./dist/imgs/covers/gpt-image-2.webp)
 
 **カテゴリ:** 画像生成 / プロンプトエンジニアリング  
 **用途:** ポスター、UI モックアップ、製品ビジュアル、インフォグラフィック、学術図、技術図、コミック、アバター、ストーリーボード、ブランディングボード、画像編集ワークフロー。
@@ -226,34 +281,13 @@
 
 <sub>↑ 160+ 件の公開ケースライブラリから代表的な 12 件を抜粋 — <a href="./skills/gpt-image-2/README.md#case-gallery"><b>スキルギャラリーを開く</b></a>か、<a href="https://gpt-image2.mmh1.top/#/case">ライブサイト</a>で閲覧できます。</sub>
 
-リンク: [README](./skills/gpt-image-2/README.md) · [SKILL.md](./skills/gpt-image-2/SKILL.md) · [Website](./website/gpt-image2-website) · <!-- DOWNLOAD:gpt-image-2:start -->[Download v1.0.4 .zip](https://github.com/ConardLi/garden-skills/releases/download/gpt-image-2-v1.0.4/gpt-image-2-1.0.4.zip)<!-- DOWNLOAD:gpt-image-2:end -->
-
----
-
-### [`kb-retriever`](./skills/kb-retriever)
-
-![Kb Retriever Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/kb-retriever-skill.webp)
-
-**カテゴリ:** 検索 / ローカル知識ベース  
-**用途:** ローカルの `knowledge/` ディレクトリから質問に答え、構造化されたドキュメントを検索し、エージェントのコンテキストを溢れさせることなく Markdown、テキスト、PDF、Excel ファイルから根拠を抽出します。
-
-`kb-retriever` は、慎重で段階的な検索を中心に構築されたローカル知識ベースのリトリーバです。ファイル全体を読み込むのではなく、階層的なインデックスファイルをたどり、候補集合を絞り込み、複雑なファイルタイプを正しく処理し、出典付きで回答します。
-
-主な特徴:
-
-- 階層化された `data_structure.md` ファイルを使用して、コンテンツを検索する前に知識ベース内を移動
-- PDF および Excel ファイルに対して**learn-before-process**ルールを強制し、抽出や分析の前に同梱のリファレンスドキュメントを使用
-- 正確なキーワード検索、ローカルウィンドウ読み込み、同義語、反復的なリファインメントを組み合わせる
-- 検索を最大 5 ラウンドに制限し、探索を制御された範囲に保つ
-- `grep`、`pdftotext`、`pdfplumber`、`pandas` のワークフローと、出典を意識した回答フォーマットを含む
-
-リンク: [README](./skills/kb-retriever/README.md) · [SKILL.md](./skills/kb-retriever/SKILL.md) · <!-- DOWNLOAD:kb-retriever:start -->[Download v1.0.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/kb-retriever-v1.0.1/kb-retriever-1.0.1.zip)<!-- DOWNLOAD:kb-retriever:end -->
+リンク: [README](./skills/gpt-image-2/README.md) · [SKILL.md](./skills/gpt-image-2/SKILL.md) · [Website](./website/gpt-image2-website) · <!-- DOWNLOAD:gpt-image-2:start -->[Download v1.0.5 .zip](https://github.com/ConardLi/garden-skills/releases/download/gpt-image-2-v1.0.5/gpt-image-2-1.0.5.zip)<!-- DOWNLOAD:gpt-image-2:end -->
 
 ---
 
 ### [`beautiful-article`](./skills/beautiful-article)
 
-![Beautiful Article Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/article/banner.webp)
+![Beautiful Article Skill](./dist/imgs/covers/beautiful-article.webp)
 
 **カテゴリ:** 編集 · あらゆる素材 → 美しい記事  
 **用途:** URL / PDF / DOCX / Markdown / プレーンテキスト / スクリーンショット / 貼り付けたメモを、**洗練された共有しやすい記事**に変換します — ロングフォーム、ブリーフィング、解説記事、チュートリアル、レビュー、ビジュアルエッセイ、対話・インタビューの書き起こし。
@@ -286,9 +320,86 @@
 </tr>
 </table>
 
-リンク: [README](./skills/beautiful-article/README.md) · [SKILL.md](./skills/beautiful-article/SKILL.md) · <!-- DOWNLOAD:beautiful-article:start -->[Download v0.1.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/beautiful-article-v0.1.0/beautiful-article-0.1.0.zip)<!-- DOWNLOAD:beautiful-article:end -->
+リンク: [README](./skills/beautiful-article/README.md) · [SKILL.md](./skills/beautiful-article/SKILL.md) · <!-- DOWNLOAD:beautiful-article:start -->[Download v0.1.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/beautiful-article-v0.1.1/beautiful-article-0.1.1.zip)<!-- DOWNLOAD:beautiful-article:end -->
 
 ---
+
+### [`kb-retriever`](./skills/kb-retriever)
+
+![Kb Retriever Skill](./dist/imgs/covers/kb-retriever.webp)
+
+**カテゴリ:** 検索 / ローカル知識ベース\
+**用途:** ローカルの `knowledge/` ディレクトリから質問に答え、構造化されたドキュメントを検索し、エージェントのコンテキストを溢れさせることなく Markdown、テキスト、PDF、Excel ファイルから根拠を抽出します。
+
+`kb-retriever` は、慎重で段階的な検索を中心に構築されたローカル知識ベースのリトリーバです。ファイル全体を読み込むのではなく、階層的なインデックスファイルをたどり、候補集合を絞り込み、複雑なファイルタイプを正しく処理し、出典付きで回答します。
+
+主な特徴:
+
+- 階層化された `data_structure.md` ファイルを使用して、コンテンツを検索する前に知識ベース内を移動
+- PDF および Excel ファイルに対して**learn-before-process**ルールを強制し、抽出や分析の前に同梱のリファレンスドキュメントを使用
+- 正確なキーワード検索、ローカルウィンドウ読み込み、同義語、反復的なリファインメントを組み合わせる
+- 検索を最大 5 ラウンドに制限し、探索を制御された範囲に保つ
+- `grep`、`pdftotext`、`pdfplumber`、`pandas` のワークフローと、出典を意識した回答フォーマットを含む
+
+リンク: [README](./skills/kb-retriever/README.md) · [SKILL.md](./skills/kb-retriever/SKILL.md) · <!-- DOWNLOAD:kb-retriever:start -->[Download v1.0.2 .zip](https://github.com/ConardLi/garden-skills/releases/download/kb-retriever-v1.0.2/kb-retriever-1.0.2.zip)<!-- DOWNLOAD:kb-retriever:end -->
+
+---
+
+### [`figure-studio`](./skills/figure-studio)
+
+![Figure Studio Skill](./dist/imgs/covers/figure-studio.webp)
+
+**カテゴリ:** 図解 / 研究用の図
+
+**適した用途:** 実際のコードベースから描くアーキテクチャ図と C4 図、シーケンス図、状態機械、ER 図とクラス図、障害のタイムライン、トレースのウォーターフォール、論文の手法図と技術ロードマップ、SNS 向けの手描き風解説図。
+
+`figure-studio` は図をコードとして扱います。Agent が書くのは構造ファイル一つで、何があるか・どうつながるか・グループ・順序だけが入っており、座標・色・文字サイズはありません。エンジンは選んだ画風自身の文字幅で各ラベルを測り、レイアウト・配線・出し先に照らした検査を行い、同じファイルを三つの形で納品します。対話型の HTML リーダー、最終寸法の発表用の図、そして編集できる PPTX・draw.io・Excalidraw です。
+
+ハイライト:
+
+- **14 種類の図と 5 つのレイアウトパターン**：アーキテクチャ、C4、スイムレーンのワークフロー、シーケンス、データフロー、状態機械、ER、UML クラス、ツリー、マインドマップ、タイムライン、トレースのウォーターフォール、4 象限、複数パネル。手法図とロードマップには `pipeline`、`layers`、`tree`、`cycle`、`compare` の 5 パターン
+- **対話型リーダー**：自己完結した HTML ファイル一つで、ミニマップ付きのズーム、検索、上流・下流の追跡、経路の調査、C4 の掘り下げ、画風とダークモードの切り替え、ページからの書き出しができる
+- **発表用の図は最終寸法で**：29 種類の出し先を内蔵。品質ゲートが幾何、文字サイズ、コントラスト、色覚多様性、グレースケールを検査し、寸法が固定の出し先では縮小せずにレイアウトを解き直す
+- **書き出した図は編集できる**：PPTX はネイティブ図形と接続されたコネクタ、draw.io の辺は `source` と `target`、Excalidraw の矢印はバインド済み
+- **検証されるソースの根拠**：`--repo-root` が固定したコミットで引用ファイルと行範囲を検証し、一つでも失敗すれば図全体を拒否する
+- **`fig diff` で変更を図示**：要素は位置ではなく `id` で揃え、追加・削除・変更・移動した要素をすべて一覧にする
+- **17 の画風とインライン数式**：研究・手描き・開発の 3 系統。どのラベルでも `$...$` は生きた SVG テキストとして組まれる
+
+12 の作例。それぞれに合う画風と寸法で描いています。クリックすると構造ファイルが開きます。
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/ai-support.fig.json"><img src="./dist/imgs/figure-studio/gallery/ai-support.webp" alt="AI サポート基盤" /></a><br /><sub><code>architecture</code> · product-light<br />AI サポート基盤</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/rag-method.fig.json"><img src="./dist/imgs/figure-studio/gallery/rag-method.webp" alt="RAG の手法図" /></a><br /><sub><code>pipeline</code> · ml-paper-pastel<br />RAG の手法図</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/oauth-pkce.fig.json"><img src="./dist/imgs/figure-studio/gallery/oauth-pkce.webp" alt="OAuth と PKCE" /></a><br /><sub><code>sequence</code> · product-dark<br />OAuth と PKCE</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/order-lifecycle.fig.json"><img src="./dist/imgs/figure-studio/gallery/order-lifecycle.webp" alt="注文の状態遷移" /></a><br /><sub><code>lifecycle</code> · swiss-grid<br />注文の状態遷移</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/commerce-erd.fig.json"><img src="./dist/imgs/figure-studio/gallery/commerce-erd.webp" alt="EC のデータモデル" /></a><br /><sub><code>erd</code> · blueprint<br />EC のデータモデル</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/release-workflow.fig.json"><img src="./dist/imgs/figure-studio/gallery/release-workflow.webp" alt="リリース手順" /></a><br /><sub><code>workflow</code> · console-dark<br />リリース手順</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/payment-incident.fig.json"><img src="./dist/imgs/figure-studio/gallery/payment-incident.webp" alt="決済障害のタイムライン" /></a><br /><sub><code>timeline</code> · editorial-hairline<br />決済障害のタイムライン</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/checkout-trace.fig.json"><img src="./dist/imgs/figure-studio/gallery/checkout-trace.webp" alt="決済のトレース" /></a><br /><sub><code>waterfall</code> · product-light<br />決済のトレース</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/system-design.fig.json"><img src="./dist/imgs/figure-studio/gallery/system-design.webp" alt="システム設計マップ" /></a><br /><sub><code>mindmap</code> · sticky-notes<br />システム設計マップ</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/nsfc-roadmap.fig.json"><img src="./dist/imgs/figure-studio/gallery/nsfc-roadmap.webp" alt="研究計画のロードマップ（中国語）" /></a><br /><sub><code>layers</code> · cn-thesis<br />研究計画のロードマップ（中国語）</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/paper-panels.fig.json"><img src="./dist/imgs/figure-studio/gallery/paper-panels.webp" alt="論文の複数パネル図" /></a><br /><sub><code>multipanel</code> · journal-plain<br />論文の複数パネル図</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/data-flywheel.fig.json"><img src="./dist/imgs/figure-studio/gallery/data-flywheel.webp" alt="データフライホイール" /></a><br /><sub><code>cycle</code> · chalkboard<br />データフライホイール</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#three-deliverables-one-source"><img src="./dist/imgs/figure-studio/reader.webp" alt="対話型リーダー" /></a><br /><sub>対話型リーダー</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#what-else-it-does"><img src="./dist/imgs/figure-studio/diff.webp" alt="差分" /></a><br /><sub>差分</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#seventeen-styles"><img src="./dist/imgs/figure-studio/styles.webp" alt="画風" /></a><br /><sub>画風</sub></td>
+</tr>
+</table>
+
+リンク: [README](./skills/figure-studio/README.md) · [SKILL.md](./skills/figure-studio/SKILL.md) · <!-- DOWNLOAD:figure-studio:start -->[Download v0.1.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/figure-studio-v0.1.0/figure-studio-0.1.0.zip)<!-- DOWNLOAD:figure-studio:end -->
+
+---
+
 
 ## インストール
 
@@ -313,7 +424,7 @@
 自動検出し、スキルを適切なディレクトリにドロップする標準的な [`npx skills` CLI](https://www.npmjs.com/package/skills) を使用します。
 
 ```bash
-# 4 つのスキルすべてをインストール（最新）
+# コレクションのすべてのスキルをインストール（最新）
 npx skills add ConardLi/garden-skills
 
 # 1 つのスキルだけをインストール（最新）
@@ -360,6 +471,9 @@ npx skills remove kb-retriever  # アンインストール
 /plugin install web-design-skills@garden-skills
 /plugin install knowledge-base-skills@garden-skills
 /plugin install image-generation-skills@garden-skills
+/plugin install motion-showreel-skills@garden-skills
+/plugin install beautiful-article-skills@garden-skills
+/plugin install figure-studio-skills@garden-skills
 ```
 
 プラグインパックは [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) で宣言されています:
@@ -370,6 +484,9 @@ npx skills remove kb-retriever  # アンインストール
 | `web-design-skills` | `web-design-engineer` |
 | `knowledge-base-skills` | `kb-retriever` |
 | `image-generation-skills` | `gpt-image-2` |
+| `motion-showreel-skills` | `motion-showreel` |
+| `beautiful-article-skills` | `beautiful-article` |
+| `figure-studio-skills` | `figure-studio` |
 
 ### 方法 C · Releases のバージョン固定 `.zip`
 

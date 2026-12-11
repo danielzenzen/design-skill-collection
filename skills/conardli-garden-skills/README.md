@@ -9,39 +9,63 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="#web-video-presentation"><img src="https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/web-video-presentation-skill.webp" alt="Web Video Presentation Skill" width="100%"></a>
-<br/><a href="#web-video-presentation"><strong>web-video-presentation</strong></a>
-<br/><sub>Web video / presentation</sub>
+<a href="#motion-showreel"><img src="./dist/imgs/covers/motion-showreel.webp" alt="Motion Showreel Skill" width="100%"></a>
+<br/><a href="#motion-showreel"><strong>motion-showreel</strong></a>
+<br/><sub>Code-rendered short video</sub>
 </td>
 <td width="50%" valign="top">
-<a href="#web-design-engineer"><img src="https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/web-design-skill.webp" alt="Web Design Skill" width="100%"></a>
-<br/><a href="#web-design-engineer"><strong>web-design-engineer</strong></a>
-<br/><sub>Design / frontend</sub>
+<a href="#web-video-presentation"><img src="./dist/imgs/covers/web-video-presentation.webp" alt="Web Video Presentation Skill" width="100%"></a>
+<br/><a href="#web-video-presentation"><strong>web-video-presentation</strong></a>
+<br/><sub>Web video / presentation</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="#gpt-image-2"><img src="https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/gpt-image-2-skill.webp" alt="GPT Image 2 Skill" width="100%"></a>
+<a href="#web-design-engineer"><img src="./dist/imgs/covers/web-design-engineer.webp" alt="Web Design Skill" width="100%"></a>
+<br/><a href="#web-design-engineer"><strong>web-design-engineer</strong></a>
+<br/><sub>Design / frontend</sub>
+</td>
+<td width="50%" valign="top">
+<a href="#gpt-image-2"><img src="./dist/imgs/covers/gpt-image-2.webp" alt="GPT Image 2 Skill" width="100%"></a>
 <br/><a href="#gpt-image-2"><strong>gpt-image-2</strong></a>
 <br/><sub>Image generation / prompting</sub>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
-<a href="#beautiful-article"><img src="https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/article/banner.webp" alt="Beautiful Article Skill" width="100%"></a>
+<a href="#beautiful-article"><img src="./dist/imgs/covers/beautiful-article.webp" alt="Beautiful Article Skill" width="100%"></a>
 <br/><a href="#beautiful-article"><strong>beautiful-article</strong></a>
 <br/><sub>Any source → beautiful article</sub>
 </td>
+<td width="50%" valign="top">
+<a href="#kb-retriever"><img src="./dist/imgs/covers/kb-retriever.webp" alt="KB Retriever Skill" width="100%"></a>
+<br/><a href="#kb-retriever"><strong>kb-retriever</strong></a>
+<br/><sub>Local knowledge retrieval</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="#figure-studio"><img src="./dist/imgs/covers/figure-studio.webp" alt="Figure Studio Skill" width="100%"></a>
+<br/><a href="#figure-studio"><strong>figure-studio</strong></a>
+<br/><sub>Diagrams as code, three deliverables</sub>
+</td>
+<td width="50%" valign="top"></td>
 </tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#contributing)
-[![Skills count](https://img.shields.io/badge/skills-5-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-7-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
 
 </div>
+
+> **🌸 Model API service: [Token Secret Garden](https://gpt.mmh1.top/)**
+>
+> API access to GPT, Claude, Gemini, and other leading models at discounted rates, with direct access from mainland China, Alipay top-ups, and invoicing.
 
 ---
 
@@ -53,9 +77,44 @@
 
 ---
 
+### [`motion-showreel`](./skills/motion-showreel)
+
+![Motion Showreel Skill](./dist/imgs/covers/motion-showreel.webp)
+
+**Category:** Motion Graphics / Code Video
+
+**Best for:** showreels, product films, UI motion, kinetic typography, logo/title sequences, generative loops, retrospectives and narrated explainers. Short pieces typically run 5–60 s; chapter-based films support up to 20 minutes.
+
+`motion-showreel` delivers MP4 plus editable source. It confirms the topic, duration, orientation, independent music/SFX sources and narration mode, then writes a brief and confirms style frames. Deterministic `render(t)` pages are captured frame by frame on a shared audio/picture timeline. Narration follows a user-supplied script or recording; pictures follow actual speech timings. Long films use persistent chapter caches and technical acceptance.
+
+Highlights:
+
+- **Deterministic `render(t)` pipeline**: stills, contact sheets, three-direction boards, proxies and masters all come from the same page. Motion blur, supersampling and film grain are render flags.
+- **One timeline for picture and sound**: cuts, hits and SFX share the same numbers. Music can be synthesized (a zero-dependency built-in synth, or Tone.js with a sampled piano), or cut to the user's own track with beat and drop detection.
+- **A 43-style library as a starting point**: swiss-editorial, ink-wash, risograph, synthwave, soft 3D, cinematic title, pixel game, comic panels, guochao patterns, painterly strokes, whiteboard explainers, concept morphs, illuminated manuscripts and more. Each style defines its look, motion, camera grammar and sound palette, and can be adapted, mixed or replaced with your own.
+- **A sound direction, not a default song**: the brief sets a sound benchmark, groove, harmony, palette and dramatic arc, plus a list of audio defaults to avoid.
+- **Two checkpoints**: confirm requirements, then style frames (three distinct directions when unspecified), followed by autonomous production. Creative freedom remains available.
+- **Narration and long films**: Gemini/MiniMax TTS reads only user-supplied scripts; recordings use real timestamps. Music and SFX have independent sources, yield to speech, and chapter builds support up to 20 minutes.
+- **Technical acceptance kept separate from taste**: size, fps, duration, frame count, black frames, loudness, true peak, loop seam and determinism must all PASS. Review notes go to the user, who makes the final call.
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="./skills/motion-showreel/README.md#showcase"><img src="./dist/imgs/motion-showreel/afterglow.webp" alt="synthwave-neon" /></a><br /><sub><code>synthwave-neon</code><br />album title</sub></td>
+<td align="center" width="25%"><a href="./skills/motion-showreel/README.md#showcase"><img src="./dist/imgs/motion-showreel/boink.webp" alt="soft-3d-toy" /></a><br /><sub><code>soft-3d-toy</code><br />chain reaction</sub></td>
+<td align="center" width="25%"><a href="./skills/motion-showreel/README.md#showcase"><img src="./dist/imgs/motion-showreel/last-stroke.webp" alt="stick ink" /></a><br /><sub><code>stick ink</code><br />game trailer</sub></td>
+<td align="center" width="25%"><a href="./skills/motion-showreel/README.md#showcase"><img src="./dist/imgs/motion-showreel/umbra.webp" alt="cinematic-title" /></a><br /><sub><code>cinematic-title</code><br />film opening</sub></td>
+</tr>
+</table>
+
+<sub>↑ 4-second excerpts of pieces made with the skill. <a href="./skills/motion-showreel/README.md#showcase"><b>Open the showcase</b></a> for the full set, including the skill's own 80-second trailer and the style gallery.</sub>
+
+Links: [README](./skills/motion-showreel/README.md) · [SKILL.md](./skills/motion-showreel/SKILL.md) · <!-- DOWNLOAD:motion-showreel:start -->[Download v0.2.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/motion-showreel-v0.2.1/motion-showreel-0.2.1.zip)<!-- DOWNLOAD:motion-showreel:end -->
+
+---
+
 ### [`web-video-presentation`](./skills/web-video-presentation)
 
-![Web Video Presentation Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/web-video-presentation-skill.webp)
+![Web Video Presentation Skill](./dist/imgs/covers/web-video-presentation.webp)
 
 **Category:** Web Video / Presentation Engineering  
 **Best for:** turning scripts, articles, lessons, product demos, and talks into click-driven 16:9 web presentations that can be screen-recorded as cinematic videos.
@@ -85,13 +144,13 @@ Highlights:
 
 <sub>↑ All 23 themes at a glance — <a href="./skills/web-video-presentation/README.md#theme-gallery"><b>open the full gallery</b></a> for live 16:9 previews, design signatures, and best-for tags.</sub>
 
-Links: [README](./skills/web-video-presentation/README.md) · [SKILL.md](./skills/web-video-presentation/SKILL.md) · <!-- DOWNLOAD:web-video-presentation:start -->[Download v1.2.2 .zip](https://github.com/ConardLi/garden-skills/releases/download/web-video-presentation-v1.2.2/web-video-presentation-1.2.2.zip)<!-- DOWNLOAD:web-video-presentation:end -->
+Links: [README](./skills/web-video-presentation/README.md) · [SKILL.md](./skills/web-video-presentation/SKILL.md) · <!-- DOWNLOAD:web-video-presentation:start -->[Download v1.2.3 .zip](https://github.com/ConardLi/garden-skills/releases/download/web-video-presentation-v1.2.3/web-video-presentation-1.2.3.zip)<!-- DOWNLOAD:web-video-presentation:end -->
 
 ---
 
 ### [`web-design-engineer`](./skills/web-design-engineer)
 
-![Web Design Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/web-design-skill.webp)
+![Web Design Skill](./dist/imgs/covers/web-design-engineer.webp)
 
 **Category:** Design / Frontend  
 **Best for:** web pages, landing pages, dashboards, interactive prototypes, HTML slide decks, animations, UI mockups, data visualizations, and design-system explorations.
@@ -132,13 +191,13 @@ Highlights:
 
 <sub>↑ 12 of 25 anchored recipes — <a href="./skills/web-design-engineer/README.md#style-recipe-gallery"><b>open the full gallery</b></a> for all 25 working artefacts (apothecary pages, trading workstations, magazine covers, Y2K portals, mid-century posters …) with signature moves and best-for tags.</sub>
 
-Links: [README](./skills/web-design-engineer/README.md) · [SKILL.md](./skills/web-design-engineer/SKILL.md) · [Website](./website/web-design-website) · [Demo](./demo/web-design-demo) · <!-- DOWNLOAD:web-design-engineer:start -->[Download v1.3.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/web-design-engineer-v1.3.0/web-design-engineer-1.3.0.zip)<!-- DOWNLOAD:web-design-engineer:end -->
+Links: [README](./skills/web-design-engineer/README.md) · [SKILL.md](./skills/web-design-engineer/SKILL.md) · [Website](./website/web-design-website) · [Demo](./demo/web-design-demo) · <!-- DOWNLOAD:web-design-engineer:start -->[Download v1.3.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/web-design-engineer-v1.3.1/web-design-engineer-1.3.1.zip)<!-- DOWNLOAD:web-design-engineer:end -->
 
 ---
 
 ### [`gpt-image-2`](./skills/gpt-image-2)
 
-![GPT Image 2 Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/gpt-image-2-skill.webp)
+![GPT Image 2 Skill](./dist/imgs/covers/gpt-image-2.webp)
 
 **Category:** Image Generation / Prompt Engineering  
 **Best for:** posters, UI mockups, product visuals, infographics, academic figures, technical diagrams, comics, avatars, storyboards, branding boards, and image-editing workflows.
@@ -226,34 +285,13 @@ Highlights:
 
 <sub>↑ 12 selected cases from the 160+ public case library — <a href="./skills/gpt-image-2/README.md#case-gallery"><b>open the skill gallery</b></a> for more templates, or browse the <a href="https://gpt-image2.mmh1.top/#/case">live website</a>.</sub>
 
-Links: [README](./skills/gpt-image-2/README.md) · [SKILL.md](./skills/gpt-image-2/SKILL.md) · [Website](./website/gpt-image2-website) · <!-- DOWNLOAD:gpt-image-2:start -->[Download v1.0.4 .zip](https://github.com/ConardLi/garden-skills/releases/download/gpt-image-2-v1.0.4/gpt-image-2-1.0.4.zip)<!-- DOWNLOAD:gpt-image-2:end -->
-
----
-
-### [`kb-retriever`](./skills/kb-retriever)
-
-![Kb Retriever Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/kb-retriever-skill.webp)
-
-**Category:** Retrieval / Local Knowledge Base  
-**Best for:** answering questions from a local `knowledge/` directory, searching structured documentation, and extracting evidence from Markdown, text, PDF, and Excel files without flooding the agent context.
-
-`kb-retriever` is a local knowledge-base retriever built around careful, progressive search. Instead of loading whole files, it navigates hierarchical index files, narrows the candidate set, processes complex file types correctly, and answers with sources.
-
-Highlights:
-
-- Uses layered `data_structure.md` files to navigate the knowledge base before searching content
-- Enforces a **learn-before-process** rule for PDF and Excel files, using the included reference docs before extraction or analysis
-- Combines precise keyword search, local windowed reads, synonyms, and iterative refinement
-- Bounds retrieval to at most 5 search rounds so exploration stays controlled
-- Includes workflows for `grep`, `pdftotext`, `pdfplumber`, and `pandas`, with source-aware answer formatting
-
-Links: [README](./skills/kb-retriever/README.md) · [SKILL.md](./skills/kb-retriever/SKILL.md) · <!-- DOWNLOAD:kb-retriever:start -->[Download v1.0.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/kb-retriever-v1.0.1/kb-retriever-1.0.1.zip)<!-- DOWNLOAD:kb-retriever:end -->
+Links: [README](./skills/gpt-image-2/README.md) · [SKILL.md](./skills/gpt-image-2/SKILL.md) · [Website](./website/gpt-image2-website) · <!-- DOWNLOAD:gpt-image-2:start -->[Download v1.0.5 .zip](https://github.com/ConardLi/garden-skills/releases/download/gpt-image-2-v1.0.5/gpt-image-2-1.0.5.zip)<!-- DOWNLOAD:gpt-image-2:end -->
 
 ---
 
 ### [`beautiful-article`](./skills/beautiful-article)
 
-![Beautiful Article Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/article/banner.webp)
+![Beautiful Article Skill](./dist/imgs/covers/beautiful-article.webp)
 
 **Category:** Editorial · Any source → beautiful article  
 **Best for:** turning URLs, PDFs, DOCX, Markdown, plain text, screenshots, and pasted notes into a **polished, share-ready article** — long-form, briefings, explainers, tutorials, post-mortems, visual essays, dialogue transcripts.
@@ -286,9 +324,86 @@ Highlights:
 </tr>
 </table>
 
-Links: [README](./skills/beautiful-article/README.md) · [SKILL.md](./skills/beautiful-article/SKILL.md) · <!-- DOWNLOAD:beautiful-article:start -->[Download v0.1.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/beautiful-article-v0.1.0/beautiful-article-0.1.0.zip)<!-- DOWNLOAD:beautiful-article:end -->
+Links: [README](./skills/beautiful-article/README.md) · [SKILL.md](./skills/beautiful-article/SKILL.md) · <!-- DOWNLOAD:beautiful-article:start -->[Download v0.1.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/beautiful-article-v0.1.1/beautiful-article-0.1.1.zip)<!-- DOWNLOAD:beautiful-article:end -->
 
 ---
+
+### [`kb-retriever`](./skills/kb-retriever)
+
+![Kb Retriever Skill](./dist/imgs/covers/kb-retriever.webp)
+
+**Category:** Retrieval / Local Knowledge Base\
+**Best for:** answering questions from a local `knowledge/` directory, searching structured documentation, and extracting evidence from Markdown, text, PDF, and Excel files without flooding the agent context.
+
+`kb-retriever` is a local knowledge-base retriever built around careful, progressive search. Instead of loading whole files, it navigates hierarchical index files, narrows the candidate set, processes complex file types correctly, and answers with sources.
+
+Highlights:
+
+- Uses layered `data_structure.md` files to navigate the knowledge base before searching content
+- Enforces a **learn-before-process** rule for PDF and Excel files, using the included reference docs before extraction or analysis
+- Combines precise keyword search, local windowed reads, synonyms, and iterative refinement
+- Bounds retrieval to at most 5 search rounds so exploration stays controlled
+- Includes workflows for `grep`, `pdftotext`, `pdfplumber`, and `pandas`, with source-aware answer formatting
+
+Links: [README](./skills/kb-retriever/README.md) · [SKILL.md](./skills/kb-retriever/SKILL.md) · <!-- DOWNLOAD:kb-retriever:start -->[Download v1.0.2 .zip](https://github.com/ConardLi/garden-skills/releases/download/kb-retriever-v1.0.2/kb-retriever-1.0.2.zip)<!-- DOWNLOAD:kb-retriever:end -->
+
+---
+
+### [`figure-studio`](./skills/figure-studio)
+
+![Figure Studio Skill](./dist/imgs/covers/figure-studio.webp)
+
+**Category:** Diagrams / Scientific Figures
+
+**Best for:** architecture and C4 diagrams drawn from a real code base, sequence diagrams, state machines, ER and class diagrams, incident timelines, trace waterfalls, paper method figures and roadmaps, and hand-drawn explainers.
+
+`figure-studio` treats diagrams as code. The agent writes one structure file with things, relations, groups and order, and no coordinates, colours or font sizes. The engine measures every label with the chosen style's own font widths, lays out, routes and checks the result against the destination, then delivers the same file three ways: an interactive HTML reader, a publication figure at its final size, and editable PPTX, draw.io or Excalidraw.
+
+Highlights:
+
+- **14 diagram kinds and 5 layout patterns**: architecture, C4, swimlane workflow, sequence, dataflow, state machine, ER, UML class, tree, mind map, timeline, trace waterfall, quadrant and multi-panel, plus `pipeline`, `layers`, `tree`, `cycle` and `compare` for method figures and roadmaps
+- **Interactive reader**: one self-contained HTML file with zoom and minimap, search, upstream and downstream tracing, route probing, C4 drill-down, style and dark-mode switching, and exports from the page
+- **Publication figures at final size**: 29 built-in mediums; gates check geometry, font size, contrast, colour-vision deficiency and greyscale, and fixed-size media re-solve the layout instead of shrinking it
+- **Exports stay editable**: native shapes with glued connectors in PPTX, `source` and `target` on draw.io edges, bound arrows in Excalidraw
+- **Verified source evidence**: `--repo-root` checks cited files and line ranges at the pinned commit; one failed check refuses the whole figure
+- **`fig diff` for changes**: elements are matched by `id`, never by position, and every added, removed, changed and moved element is listed
+- **17 styles and inline formulas**: science, hand-drawn and engineering families; `$...$` in any label is set as live SVG text
+
+Twelve examples, each in the style and size that suits it. Click one for its structure file.
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/ai-support.fig.json"><img src="./dist/imgs/figure-studio/gallery/ai-support.webp" alt="AI support platform" /></a><br /><sub><code>architecture</code> · product-light<br />AI support platform</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/rag-method.fig.json"><img src="./dist/imgs/figure-studio/gallery/rag-method.webp" alt="RAG method figure" /></a><br /><sub><code>pipeline</code> · ml-paper-pastel<br />RAG method figure</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/oauth-pkce.fig.json"><img src="./dist/imgs/figure-studio/gallery/oauth-pkce.webp" alt="OAuth with PKCE" /></a><br /><sub><code>sequence</code> · product-dark<br />OAuth with PKCE</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/order-lifecycle.fig.json"><img src="./dist/imgs/figure-studio/gallery/order-lifecycle.webp" alt="Order state machine" /></a><br /><sub><code>lifecycle</code> · swiss-grid<br />Order state machine</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/commerce-erd.fig.json"><img src="./dist/imgs/figure-studio/gallery/commerce-erd.webp" alt="Commerce schema" /></a><br /><sub><code>erd</code> · blueprint<br />Commerce schema</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/release-workflow.fig.json"><img src="./dist/imgs/figure-studio/gallery/release-workflow.webp" alt="Release pipeline" /></a><br /><sub><code>workflow</code> · console-dark<br />Release pipeline</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/payment-incident.fig.json"><img src="./dist/imgs/figure-studio/gallery/payment-incident.webp" alt="Payment incident" /></a><br /><sub><code>timeline</code> · editorial-hairline<br />Payment incident</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/checkout-trace.fig.json"><img src="./dist/imgs/figure-studio/gallery/checkout-trace.webp" alt="Checkout trace" /></a><br /><sub><code>waterfall</code> · product-light<br />Checkout trace</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/system-design.fig.json"><img src="./dist/imgs/figure-studio/gallery/system-design.webp" alt="System design map" /></a><br /><sub><code>mindmap</code> · sticky-notes<br />System design map</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/nsfc-roadmap.fig.json"><img src="./dist/imgs/figure-studio/gallery/nsfc-roadmap.webp" alt="Grant roadmap (Chinese)" /></a><br /><sub><code>layers</code> · cn-thesis<br />Grant roadmap (Chinese)</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/paper-panels.fig.json"><img src="./dist/imgs/figure-studio/gallery/paper-panels.webp" alt="Paper figure (a)(b)(c)" /></a><br /><sub><code>multipanel</code> · journal-plain<br />Paper figure (a)(b)(c)</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/data-flywheel.fig.json"><img src="./dist/imgs/figure-studio/gallery/data-flywheel.webp" alt="Data flywheel" /></a><br /><sub><code>cycle</code> · chalkboard<br />Data flywheel</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#three-deliverables-one-source"><img src="./dist/imgs/figure-studio/reader.webp" alt="Interactive reader" /></a><br /><sub>Interactive reader</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#what-else-it-does"><img src="./dist/imgs/figure-studio/diff.webp" alt="Diff" /></a><br /><sub>Diff</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#seventeen-styles"><img src="./dist/imgs/figure-studio/styles.webp" alt="Styles" /></a><br /><sub>Styles</sub></td>
+</tr>
+</table>
+
+Links: [README](./skills/figure-studio/README.md) · [SKILL.md](./skills/figure-studio/SKILL.md) · <!-- DOWNLOAD:figure-studio:start -->[Download v0.1.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/figure-studio-v0.1.0/figure-studio-0.1.0.zip)<!-- DOWNLOAD:figure-studio:end -->
+
+---
+
 
 ## Install
 
@@ -314,7 +429,7 @@ which auto-detects your agent (Claude Code, Cursor, Codex, etc.) and drops the
 skill into the right directory.
 
 ```bash
-# Install all four skills (latest)
+# Install every skill in the collection (latest)
 npx skills add ConardLi/garden-skills
 
 # Install just one skill (latest)
@@ -363,6 +478,9 @@ more skills together:
 /plugin install web-design-skills@garden-skills
 /plugin install knowledge-base-skills@garden-skills
 /plugin install image-generation-skills@garden-skills
+/plugin install motion-showreel-skills@garden-skills
+/plugin install beautiful-article-skills@garden-skills
+/plugin install figure-studio-skills@garden-skills
 ```
 
 Plugin packs are declared in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json):
@@ -373,6 +491,9 @@ Plugin packs are declared in [`.claude-plugin/marketplace.json`](./.claude-plugi
 | `web-design-skills` | `web-design-engineer` |
 | `knowledge-base-skills` | `kb-retriever` |
 | `image-generation-skills` | `gpt-image-2` |
+| `motion-showreel-skills` | `motion-showreel` |
+| `beautiful-article-skills` | `beautiful-article` |
+| `figure-studio-skills` | `figure-studio` |
 
 ### Option C · Pinned `.zip` from Releases
 

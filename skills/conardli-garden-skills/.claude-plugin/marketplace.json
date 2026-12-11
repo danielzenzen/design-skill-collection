@@ -4,8 +4,8 @@
     "name": "ConardLi"
   },
   "metadata": {
-    "description": "A curated collection of agent skills covering web video presentations, visual web design, local knowledge-base retrieval, GPT Image 2 image generation, and beautifully designed single-file HTML articles.",
-    "version": "0.4.0"
+    "description": "A curated collection of agent skills covering web video presentations, visual web design, local knowledge-base retrieval, GPT Image 2 image generation, beautifully designed single-file HTML articles, code-rendered motion videos with narration and chapter builds, and diagrams as code delivered as interactive HTML readers, publication figures and editable office files.",
+    "version": "0.6.0"
   },
   "plugins": [
     {
@@ -45,9 +45,27 @@
       ]
     },
     {
+      "name": "motion-showreel-skills",
+      "description": "Code-rendered motion videos up to 20 minutes: showreels, product films, UI motion, kinetic type, logo stings and narrated explainers. Independent music/SFX sources, Gemini/MiniMax TTS from user scripts, voice-led timing and cached chapter builds.",
+      "source": "./skills/motion-showreel",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
       "name": "beautiful-article-skills",
       "description": "Skills for turning URL / PDF / DOCX / Markdown / text / screenshots into beautifully designed, offline-friendly single-file HTML articles via the reacticle component protocol.",
       "source": "./skills/beautiful-article",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "figure-studio-skills",
+      "description": "Diagrams as code: one structure file becomes an interactive HTML reader, a publication figure checked against its medium, or editable PPTX, draw.io and Excalidraw. 14 diagram kinds and 5 layout patterns, 17 styles, 29 mediums, verified source evidence, id-aligned diffs and inline formulas.",
+      "source": "./skills/figure-studio",
       "strict": false,
       "skills": [
         "./"

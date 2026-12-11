@@ -7,6 +7,7 @@
     <a href="CONTRIBUTING.md"><img src=".github/assets/badges/prs-welcome.svg" alt="PRs welcome"></a>
     <img src=".github/assets/badges/claude-code-skill.svg" alt="Claude Code skill">
     <a href="https://tastemaker-skill.online"><img src=".github/assets/badges/live-demo.svg" alt="Live demo"></a>
+    <a href="#score-your-project"><img src=".github/assets/badges/taste-score.svg" alt="tastemaker score: A+ 100 for this repo's own site"></a>
   </p>
 
   <p><b>A skill that gives AI real design taste, so the UI it builds does not look AI-generated.</b></p>
@@ -106,7 +107,22 @@ gemini skills install https://github.com/codeswithroh/tastemaker --path skills/t
 
 This installs tastemaker (and `ideagram`, its vendored illustration sub-skill) globally for Gemini CLI, byte-for-byte identical to the source. First run in a project may ask you to trust the folder before workspace-scoped skills activate; global installs (the default here) don't need that.
 
-**Cursor: not a straight copy, and currently degraded even then.** Cursor doesn't read `SKILL.md` natively; it needs conversion to its own `.mdc` rule format (via a tool like [openskills](https://github.com/numman-ali/openskills)), and that conversion strips out supporting directories entirely. Since nearly all of tastemaker's actual mechanism lives in `references/` (the palette contract, macrostructure catalog, anti-slop gates) and `scripts/` (the palette generator, contrast checker), a Cursor install currently loses the parts that make tastemaker work, not just a cosmetic difference. Verified against Cursor's actual conversion behavior rather than assumed from the plugin-format similarity to Claude Code. Until Cursor ships native `SKILL.md` support with subdirectories intact, don't expect full functionality there.
+**Cursor: install the rule and its supporting files together.** From a clone of this repository, run:
+
+```bash
+python3 skills/tastemaker/scripts/install_cursor.py /path/to/your/project
+```
+
+Requires Python 3.9 or later. The installer generates `.cursor/rules/tastemaker.mdc` from the skill and copies its supporting directories, including `references/`, `scripts/`, `assets/`, and `ideagram/`, into `.tastemaker/skill/`. The generated rule uses project-root paths. Re-running updates bundled files in place and leaves your project's style lock and decisions outside that directory unchanged. Keep custom edits outside the installed skill; files removed upstream are removed automatically on upgrade.
+
+The rule is available to Cursor's agent when its description matches a UI task. To check the installed helpers directly, run these commands from your project root:
+
+```bash
+python3 .tastemaker/skill/scripts/generate_palette.py --mood technical --seed 7
+python3 .tastemaker/skill/scripts/check_contrast.py --matrix text=000000 bg=ffffff
+```
+
+If Cursor does not select the rule automatically, attach `tastemaker` explicitly in the chat.
 
 Restart your agent, then just ask:
 
@@ -117,6 +133,31 @@ build a landing page for a coffee subscription
 Tastemaker triggers on its own. It generates a palette, picks a matching type pairing, sources real assets, wires up motion, and builds. You do not invoke anything.
 
 For the deterministic color extraction script you need Python 3 and Pillow (`pip install Pillow`). If Pillow is missing, it falls back to a vision based read instead of failing.
+
+## Score your project
+
+Run the checks on any UI codebase, with or without the rest of the skill:
+
+```bash
+python3 skills/tastemaker/scripts/taste_score.py src/
+```
+
+```
+Taste score: 48/100 (F)   17 files scanned
+
+  anti-slop      0/40  8 high, 2 medium
+  motion         8/20  6 medium
+  coherence     20/20  clean
+  contrast      20/20  15/15 text pairs pass
+```
+
+That was this repo's own site before we fixed it: 7 em dashes in shipped copy and alt text, a `transition-all`, an emoji in the sponsor modal and no reduced-motion reset. It scores 100 now (badge above). The four categories are anti-slop tells (40 points), motion craft (20), component coherence (20) and the style-lock contrast gate (20). With no `.tastemaker/style-lock.md`, contrast is skipped and the rest is scaled to 100.
+
+- `--min 85` exits 1 below 85, so you can gate pull requests on it.
+- `--badge taste-score.svg` writes a badge and prints the Markdown line for your README.
+- `--json` for scripts and dashboards.
+
+It measures mechanical failures, not taste. A page can score 100 and still be dull. A page that scores 40 has something a reader will notice.
 
 ## What you get
 
@@ -242,3 +283,4 @@ No community sponsors yet. The moment GitHub Sponsors gets its first backer, the
 ## License
 
 [MIT](LICENSE). Use it freely, including in commercial work.
+
