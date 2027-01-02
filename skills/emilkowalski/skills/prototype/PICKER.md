@@ -57,7 +57,6 @@ In a framework, keep the class names and structure; only the rendering syntax ch
   height: 28px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
-  will-change: transform;
 }
 
 /* The slide is enabled only after first paint (data-ready), so load doesn't animate. */
@@ -83,11 +82,15 @@ In a framework, keep the class names and structure; only the rendering syntax ch
   color: rgba(255, 255, 255, 0.55);
   font: inherit;
   cursor: pointer;
-  transition: color 150ms ease-out;
+  transition:
+    color 150ms ease-out,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.proto-picker-item:hover {
-  color: rgba(255, 255, 255, 0.85);
+@media (hover: hover) and (pointer: fine) {
+  .proto-picker-item:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
 }
 
 .proto-picker-item:active {
@@ -132,7 +135,7 @@ In a framework, keep the class names and structure; only the rendering syntax ch
 
 The contract is fixed regardless of how the harness renders:
 
-- Number keys `1–N` and `←`/`→` switch variants; `R` replays. Ignore key events when focus is in an input, textarea, select, or contenteditable, or when a modifier is held.
+- Number keys `1–N` and `←`/`→` switch variants. `R` replays. Let the preview handle keys first. Ignore events a widget canceled with `preventDefault()`, keys in inputs, textareas, selects or contenteditable elements, and shortcuts with Meta, Ctrl or Alt.
 - Clicking an item switches to it; exactly one item carries `data-active` and `aria-current="true"` at all times, and the highlight slides to it.
 - Selection persists across reload via a URL param (`?v=2`), falling back to variant 1. The highlight takes its initial position without animating (`data-ready` is added after first paint).
 - Switching re-mounts the variant (so entrance animations re-run); the replay key re-mounts without switching.
@@ -182,6 +185,7 @@ replay?.addEventListener('click', () => mount(current));
 window.addEventListener('resize', moveHighlight);
 
 document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented) return;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const num = parseInt(e.key, 10);
@@ -191,7 +195,8 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'r' || e.key === 'R') mount(current);
 });
 
-setActive((parseInt(new URLSearchParams(location.search).get('v'), 10) || 1) - 1);
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
 // Enable the slide only after first paint, so load doesn't animate.
 requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
 ```
